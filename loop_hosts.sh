@@ -5,7 +5,7 @@
 # Bash snippet to loop hosts for remote ssh
 #
 # Usage:
-#       Import hostnames from Ansible hosts file to 'serverlist' file
+#       Import hostnames from Ansible hosts file to 'serverlist' file (or create from scratch)
 #       $ grep -v -e ^$ -e "^[\[|#]" /data/ansible/hosts/my_hosts | sort --unique > serverlist
 #
 #       Set Internal Field Separator and read hostnames
