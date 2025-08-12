@@ -4,12 +4,19 @@
 #
 # Bash snippet to loop hosts for remote ssh
 #
-# Import hostnames from Ansible hosts file to 'serverlist' file
-# $ grep -v -e ^$ -e "^[\[|#]" /data/ansible/hosts/my_hosts | sort --unique > serverlist
+# Usage:
+#       Import hostnames from Ansible hosts file to 'serverlist' file
+#       $ grep -v -e ^$ -e "^[\[|#]" /data/ansible/hosts/my_hosts | sort --unique > serverlist
 #
-# Set Internal Field Separator and read hostnames
-# $ IFS=$' ' read -d '' -r -a servers < serverlist
+#       Set Internal Field Separator and read hostnames
+#       $ IFS=$' ' read -d '' -r -a servers < serverlist
 #
+#       $ bash loop_hosts.sh
+#
+# Parameters:
+#       none
+#
+# Examples:
 # Check uptime and systemd
 for server in ${servers[@]}; do echo -e "\n$server\n==================="; ssh $server "uptime;sudo systemctl --failed"; done
 
